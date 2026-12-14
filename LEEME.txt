@@ -1,0 +1,63 @@
+NUTRIFOTO v2 – APLICACIÓN INSTALABLE QUE FUNCIONA SIN INTERNET (PWA)
+=====================================================================
+
+QUÉ HAY EN ESTA CARPETA
+  index.html             Pantallas de la aplicación
+  styles.css             Diseño (colores, tamaños)
+  app.js                 Lógica: perfil, fotos, cálculos, historial, respaldo
+  sw.js                  "Service worker": guarda la app en el dispositivo para usarla sin internet
+  manifest.webmanifest   Nombre, ícono y colores para instalarla como aplicación
+  icons/                 Íconos de la aplicación
+
+NOVEDADES RESPECTO A LA VERSIÓN DE PRUEBA (nutrifoto.html)
+  - Se instala como aplicación en Android, iPhone, Windows y Mac, y funciona sin internet.
+  - Los datos se guardan en IndexedDB (cientos de MB disponibles) en lugar de localStorage (unos 5 MB).
+  - Las fotos se reducen automáticamente (de 3–6 MB a unos 100–250 KB) antes de guardarlas.
+  - Corregido: las comidas registradas después de las 19:00 aparecían en el día siguiente.
+  - Nueva opción "Cena".
+  - Respaldo: botones "Exportar copia" e "Importar copia" (en Perfil) para guardar los datos
+    o pasarlos entre el celular y la computadora.
+  - Indicador "EN LÍNEA / SIN CONEXIÓN".
+
+IMPORTANTE: PARA INSTALARLA HAY QUE PUBLICARLA UNA VEZ EN UN SITIO HTTPS
+  Los celulares solo permiten instalar apps web y usarlas sin internet si se abren desde
+  una dirección https://. Abrir index.html directamente desde el explorador de archivos NO activa
+  el modo sin conexión. Solo hace falta internet la primera vez; después funciona sin conexión.
+  Los datos NO se suben a ningún servidor: se quedan en cada dispositivo.
+
+  Opciones gratuitas para publicarla (cualquiera sirve):
+  A) Netlify Drop: entra en https://app.netlify.com/drop, crea una cuenta gratuita y arrastra
+     la carpeta NutriFoto_PWA completa. Te dará una dirección del tipo https://xxxx.netlify.app
+  B) GitHub Pages: crea un repositorio, sube el contenido de esta carpeta y activa
+     Settings → Pages. Dirección: https://tu-usuario.github.io/nombre-repositorio/
+  C) Cloudflare Pages: similar a Netlify, también gratuito.
+
+CÓMO INSTALARLA
+  Android (Chrome):  abre la dirección → menú ⋮ → "Instalar aplicación" (o el botón
+                     "Instalar NutriFoto" en la pantalla Perfil).
+  iPhone / iPad:     abre la dirección en Safari → botón Compartir (cuadro con flecha ↑)
+                     → "Agregar a pantalla de inicio".
+  Windows / Mac:     abre la dirección en Chrome o Edge → ícono de instalar en la barra de
+                     direcciones (o menú → "Instalar NutriFoto").
+
+PROBARLA EN ESTA COMPUTADORA SIN PUBLICARLA
+  En PowerShell, dentro de la carpeta del proyecto:
+      python -m http.server 8765 --directory NutriFoto_PWA
+  y abre http://localhost:8765 en Chrome o Edge (también se puede instalar desde ahí).
+
+CUIDADOS
+  - Cada dispositivo tiene sus propios datos. Usa Exportar/Importar para pasarlos de uno a otro.
+  - Haz una copia (Exportar) de vez en cuando; si se borran los datos del navegador o se
+    desinstala la app, los registros se pierden.
+  - En iPhone, la app instalada y Safari guardan datos por separado.
+  - Los registros hechos con el archivo antiguo nutrifoto.html no pasan solos a esta versión,
+    porque están guardados en otro "sitio". Si eran solo de prueba, no hace falta hacer nada.
+  - Al modificar archivos de la app, cambia la línea VERSION de sw.js (p. ej. v2.0.1) para que
+    los dispositivos instalados reciban la actualización.
+  - Las metas calculadas son orientativas y no sustituyen la evaluación de un profesional.
+
+PRÓXIMOS PASOS POSIBLES
+  - Sincronización automática entre dispositivos con una cuenta (por ejemplo Supabase o Firebase).
+  - Análisis automático de la foto con IA (requiere internet; sin conexión la foto quedaría
+    en cola y se analizaría al recuperar la conexión).
+  - Editar comidas ya guardadas y añadir gráficos semanales.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#174b50">
+<meta name="description" content="NutriFoto: registra tus comidas con foto y controla calorías y proteínas, también sin internet.">
+<title>NutriFoto</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NutriFoto">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+ <div class="row">
+  <div><div class="brand">🥗 NutriFoto</div><p>Tu alimentación, bajo control</p></div>
+  <span class="tag" id="netTag">EN LÍNEA</span>
+ </div>
+ <p id="todayDate" style="margin-top:14px"></p>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <div class="row"><div><h2>Mi perfil nutricional</h2><div class="muted">Datos y objetivos personales</div></div><button class="smallbtn" data-go="profile">Editar</button></div>
+  <div class="grid3" style="margin-top:12px">
+   <div class="stat"><small>Edad</small><strong id="homeAge">—</strong><small>años</small></div>
+   <div class="stat"><small>Peso</small><strong id="homeWeight">—</strong><small>kg</small></div>
+   <div class="stat"><small>Estatura</small><strong id="homeHeight">—</strong><small>cm</small></div>
+  </div><p class="muted" id="activityText">Completa tu perfil.</p>
+ </div>
+ <div class="card">
+  <h2>Objetivos diarios</h2><div class="grid" style="margin-top:10px">
+   <div class="stat"><small>Calorías recomendadas</small><strong id="goalCal">—</strong><small>kcal/día</small></div>
+   <div class="stat"><small>Proteínas recomendadas</small><strong id="goalPro">—</strong><small>g/día</small></div>
+  </div><p class="muted" id="goalInfo">Configura tus metas en Mi perfil.</p>
+ </div>
+ <div class="card">
+  <h2>Consumo de hoy</h2>
+  <div style="margin-top:12px"><div class="row"><b>Calorías</b><span class="muted" id="calPct">0%</span></div><div class="row"><strong style="font-size:28px" id="calTotal">0</strong><span class="muted">kcal consumidas</span></div><div class="progress"><i id="calBar"></i></div></div>
+  <div style="margin-top:15px"><div class="row"><b>Proteínas</b><span class="muted" id="proPct">0%</span></div><div class="row"><strong style="font-size:24px" id="proTotal">0 g</strong><span class="muted">consumidos</span></div><div class="progress"><i id="proBar"></i></div></div>
+  <div class="grid" style="margin-top:13px"><div class="stat"><small>Grasas</small><strong id="fatTotal">0 g</strong></div><div class="stat"><small>Carbohidratos</small><strong id="carbTotal">0 g</strong></div></div>
+ </div>
+ <button class="primary" id="homeCamera">📷 TOMAR FOTO DE MI PLATO</button>
+ <div class="card"><div class="row"><h2>Comidas registradas hoy</h2><span class="tag" id="mealCount">0 comidas</span></div><div id="todayMeals" class="muted" style="margin-top:10px">Todavía no hay comidas registradas.</div></div>
+</section>
+
+<section id="camera" class="page">
+ <div><h2>Fotografiar mi comida</h2><div class="muted">Toma una foto del plato o selecciónala de tu galería.</div></div>
+ <div class="card">
+  <div class="field"><label for="mealType">Tipo de comida</label><select id="mealType"><option>Desayuno</option><option>Almuerzo</option><option>Merienda</option><option>Cena</option></select></div>
+  <div class="actions"><button class="primary" id="takePhoto">📷 Abrir cámara</button><button class="secondary" id="choosePhoto">▧ Galería</button></div>
+  <input id="cameraFile" type="file" accept="image/*" capture="environment" class="hidden">
+  <input id="galleryFile" type="file" accept="image/*" class="hidden">
+  <p id="photoStatus" class="muted hidden" style="margin-top:12px">Procesando fotografía…</p>
+  <div id="previewArea" class="hidden" style="margin-top:13px"><img id="preview" class="preview" alt="Vista previa del plato"><p class="muted" id="photoInfo">Fotografía seleccionada.</p></div>
+ </div>
+ <div id="nutrients" class="card hidden">
+  <h2>Datos nutricionales del plato</h2><p class="muted">Introduce una estimación. El reconocimiento automático por IA se conectará en una versión posterior.</p>
+  <div class="grid" style="margin-top:12px">
+   <div class="field"><label for="entryCal">Calorías (kcal)</label><input id="entryCal" type="number" inputmode="decimal" min="0" placeholder="Ej. 650"></div>
+   <div class="field"><label for="entryPro">Proteínas (g)</label><input id="entryPro" type="number" inputmode="decimal" min="0" placeholder="Ej. 35"></div>
+   <div class="field"><label for="entryFat">Grasas (g)</label><input id="entryFat" type="number" inputmode="decimal" min="0" placeholder="Ej. 22"></div>
+   <div class="field"><label for="entryCarb">Carbohidratos (g)</label><input id="entryCarb" type="number" inputmode="decimal" min="0" placeholder="Ej. 70"></div>
+  </div>
+  <div class="actions"><button class="primary" id="saveMeal">Guardar comida</button><button class="secondary" id="cancelPhoto">Cancelar</button></div>
+ </div>
+ <div class="note">Funciona sin internet: la foto y los datos se guardan en este dispositivo. Si el navegador pregunta, permite el acceso a la cámara.</div>
+</section>
+
+<section id="profile" class="page">
+ <div><h2>Mi perfil personal</h2><div class="muted">Completa tus datos para configurar los objetivos.</div></div>
+ <div class="card">
+  <div class="field"><label for="age">Edad (años)</label><input id="age" type="number" inputmode="numeric" min="18" max="110" placeholder="Ej. 55"></div>
+  <div class="grid">
+   <div class="field"><label for="weight">Peso (kg)</label><input id="weight" type="number" inputmode="decimal" min="1" step=".1" placeholder="Ej. 90"></div>
+   <div class="field"><label for="height">Estatura (cm)</label><input id="height" type="number" inputmode="numeric" min="1" placeholder="Ej. 173"></div>
+  </div>
+  <div class="field"><label for="sex">Sexo para estimación metabólica</label><select id="sex"><option value="male">Hombre</option><option value="female">Mujer</option></select></div>
+  <div class="field"><label for="activity">Actividad física</label><select id="activity"><option value="1.2">Sedentaria</option><option value="1.375">Ligera: 1–3 días/semana</option><option value="1.55">Moderada: 3–5 días/semana</option><option value="1.725">Alta: 6–7 días/semana</option></select></div>
+  <div class="field"><label for="goal">Objetivo</label><select id="goal"><option value="maintain">Mantener peso</option><option value="lose">Perder grasa</option><option value="gain">Ganar masa muscular</option></select></div>
+ </div>
+ <div class="card">
+  <h2>Metas diarias recomendadas</h2><p class="muted">Calcula una estimación inicial para un adulto y revisa los resultados. También puedes introducir metas indicadas por un profesional.</p>
+  <button class="secondary" id="calculateGoals" style="width:100%;margin:8px 0 13px">Calcular metas orientativas</button>
+  <div class="grid">
+   <div class="field"><label for="targetCal">Calorías (kcal/día)</label><input id="targetCal" type="number" inputmode="numeric" min="1" placeholder="Meta calórica"></div>
+   <div class="field"><label for="targetPro">Proteínas (g/día)</label><input id="targetPro" type="number" inputmode="numeric" min="0" placeholder="Meta de proteína"></div>
+  </div>
+  <button class="primary" id="saveProfile">Guardar perfil y objetivos</button><p class="muted" id="profileMessage" aria-live="polite"></p>
+ </div>
+ <div class="warning">Las metas calculadas son orientativas, no un diagnóstico ni una prescripción. Si eres menor de 18 años, estás embarazada o tienes una condición médica, solicita objetivos a un profesional de salud.</div>
+
+ <div class="card" id="installCard">
+  <h2>Instalar la aplicación</h2>
+  <p class="muted" id="installText">Instala NutriFoto para abrirla desde un ícono y usarla sin internet.</p>
+  <button class="primary hidden" id="installBtn">⬇ Instalar NutriFoto</button>
+ </div>
+
+ <div class="card">
+  <h2>Respaldo de mis datos</h2>
+  <p class="muted">Tus datos viven solo en este dispositivo. Descarga una copia de seguridad de vez en cuando; también te sirve para pasar tus registros del celular a la computadora o al revés.</p>
+  <div class="actions" style="margin-top:10px"><button class="secondary" id="exportBtn">⬇ Exportar copia</button><button class="secondary" id="importBtn">⬆ Importar copia</button></div>
+  <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+  <p class="muted" id="storageInfo" style="margin-top:10px"></p>
+ </div>
+</section>
+
+<section id="history" class="page">
+ <div><h2>Historial de alimentación</h2><div class="muted">Tus registros organizados por fecha y hora.</div></div>
+ <div class="card"><h2>Últimos siete días</h2><div id="week" style="margin-top:12px"></div></div>
+ <div class="card"><h2>Todas las comidas</h2><div id="allMeals" style="margin-top:10px" class="muted">No hay registros todavía.</div></div>
+</section>
+<footer>NutriFoto · v2.0 · Funciona sin conexión</footer>
+</main>
+<nav>
+ <button class="active" data-nav="home"><span>⌂</span>Inicio</button>
+ <button data-nav="camera"><span>📷</span>Foto</button>
+ <button data-nav="profile"><span>♙</span>Perfil</button>
+ <button data-nav="history"><span>▤</span>Historial</button>
+</nav>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
