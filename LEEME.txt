@@ -1,6 +1,18 @@
 NUTRIFOTO v2 – APLICACIÓN INSTALABLE QUE FUNCIONA SIN INTERNET (PWA)
 =====================================================================
 
+DIRECCIÓN PUBLICADA
+  https://miguichos2.github.io/nutrifoto-app/
+  (Código en https://github.com/miguichos2/nutrifoto-app – repositorio público; tus datos
+  de comidas NO están ahí, se quedan en cada dispositivo.)
+
+  Para publicar cambios: edita los archivos, sube la VERSION en sw.js y en PowerShell,
+  dentro de esta carpeta, ejecuta:
+      git add -A
+      git commit -m "Describe el cambio"
+      git push
+  GitHub Pages actualiza la dirección en 1–2 minutos.
+
 QUÉ HAY EN ESTA CARPETA
   index.html             Pantallas de la aplicación
   styles.css             Diseño (colores, tamaños)
